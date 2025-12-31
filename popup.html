@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        :root {
+            --primary-color: #8d6e63;
+            --bg-color: #fafafa;
+            --text-color: #3e2723;
+            --hover-color: #f5f5f5;
+        }
+        body {
+            width: 300px;
+            padding: 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .control-group {
+            margin-bottom: 20px;
+        }
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider-round {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 20px;
+        }
+        .slider-round:before {
+            position: absolute;
+            content: "";
+            height: 14px; width: 14px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider-round { background-color: var(--primary-color); }
+        input:checked + .slider-round:before { transform: translateX(20px); }
+
+        input[type=range] {
+            flex-grow: 1;
+            margin: 0;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+        .value-display {
+            color: #8d6e63;
+            font-size: 12px;
+            min-width: 45px;
+            text-align: right;
+        }
+        .reset-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .reset-btn:hover {
+            background-color: var(--hover-color);
+        }
+        .reset-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: #8d6e63;
+        }
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #a1887f;
+            margin-top: 4px;
+            padding: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Paper Mode</h2>
+        <label class="switch">
+            <input type="checkbox" id="enabled">
+            <span class="slider-round"></span>
+        </label>
+    </div>
+
+    <div class="control-group">
+        <div class="label-row">
+            <span>Texture</span>
+            <span class="value-display" id="grainValue">40%</span>
+        </div>
+        <div class="slider-container">
+            <input type="range" id="grain" min="0" max="100" value="40">
+            <button class="reset-btn" id="resetGrain" title="Reset to default">
+                <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <div class="label-row">
+            <span>Color Temperature</span>
+            <span class="value-display" id="tempValue">4500K</span>
+        </div>
+        <div class="slider-container">
+            <!-- Left is Cooler (6500K), Right is Warmer (2000K) -->
+            <!-- We use a trick: slider goes from 0 to 4500, and we subtract from 6500 -->
+            <input type="range" id="temperature" min="0" max="4500" step="100" value="2000">
+            <button class="reset-btn" id="resetTemp" title="Reset to default">
+                <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </button>
+        </div>
+        <div class="range-labels">
+            <span>Cooler</span>
+            <span>Warmer</span>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

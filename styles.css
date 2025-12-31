@@ -1,0 +1,26 @@
+/* The overlay container */
+#paper-mode-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 2147483647;
+    mix-blend-mode: multiply;
+    display: none;
+    transition: opacity 0.3s ease;
+}
+
+/* The texture layer */
+.paper-texture {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    filter: url(#paper-noise-filter);
+}
+
+/* Global filter for the entire page */
+html.paper-mode-active {
+    transition: filter 0.3s ease;
+}
